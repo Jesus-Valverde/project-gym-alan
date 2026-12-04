@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Gym Mazatlán — Fuerza Real, Box + Funcional</title>
+  <meta name="description" content="Project Gym Mazatlán en Plaza Mazabastos, Hacienda del Seminario. Boxeo real, pesas, máquinas y circuitos funcionales en un solo lugar.">
+
+  <!-- Google Fonts: Máximo 2 familias según guía de estilos (Barlow Condensed + Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES DE COLOR Y TIPOGRAFÍA (Paleta oficial Project Gym Mazatlán)
+       ========================================================================== */
+    :root {
+      --bg-base: #131313;
+      --bg-deep: #0e0e0e;
+      --surface-1: #1c1b1b;
+      --surface-2: #201f1f;
+      --surface-3: #2a2a2a;
+      --surface-4: #353534;
+
+      --accent: #fde400;
+      --accent-hover: #e5cf00;
+      --accent-pressed: #ccb800;
+      --accent-soft: rgba(253, 228, 0, 0.14);
+      --accent-border: rgba(253, 228, 0, 0.4);
+
+      --text-on-accent: #201c00;
+      --text-white: #ffffff;
+      --text-light: #e5e2e1;
+      --text-muted: #cdc7aa;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --nav-bottom-h: 68px;
+      --header-h: 68px;
+    }
+
+    /* Reset base y prevención de scroll horizontal */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-bottom-h) + 16px);
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Accesibilidad: foco visible */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .section {
+      padding: 48px 0;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    /* 3 páginas independientes en una sola URL */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: pageFadeIn 0.2s ease;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section--surface {
+      background-color: var(--surface-2);
+    }
+
+    .section--dark {
+      background-color: var(--surface-1);
+    }
+
+    /* Títulos con barra lateral amarilla */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 5px;
+      height: 28px;
+      background-color: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .badge--accent {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .badge--dark {
+      background-color: var(--surface-4);
+      color: var(--accent);
+    }
+
+    .badge--muted {
+      background-color: var(--surface-4);
+      color: var(--text-muted);
+    }
+
+    /* Botones (Regla de jerarquía: 1 botón principal relleno por pantalla/sección) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      box-shadow: 0 6px 20px rgba(253, 228, 0, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      background-color: var(--accent-pressed);
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background-color: rgba(14, 14, 14, 0.75);
+      color: var(--text-white);
+      border: 1.5px solid var(--accent-border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-3);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-4);
+      border-color: var(--accent-border);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       HEADER SUPERIOR STICKY
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background-color: rgba(14, 14, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-mzt {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 3px;
+      line-height: 1;
+    }
+
+    .brand-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Navegación Desktop */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav a {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.is-active {
+      color: var(--accent);
+      background-color: rgba(253, 228, 0, 0.08);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    /* Navegación Inferior Móvil (fiel al diseño de Alan) */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      height: var(--nav-bottom-h);
+      background-color: rgba(14, 14, 14, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .mobile-nav a.is-active {
+      color: var(--accent);
+    }
+
+    .mobile-nav a.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .mobile-nav svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN 1: HERO & ACCIONES RÁPIDAS
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background-color: var(--surface-1);
+      overflow: hidden;
+      padding: 36px 0 40px;
+      scroll-margin-top: var(--header-h);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("img/hero-gym.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(19, 19, 19, 0.72) 0%, rgba(19, 19, 19, 0.88) 55%, #131313 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 0.98;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin-bottom: 18px;
+    }
+
+    .hours-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-4);
+      color: var(--text-white);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    @media (min-width: 540px) {
+      .quick-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       TODO INCLUIDO EN TU ACCESO (4 Tarjetas)
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-4);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .feature-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       PLANES & PRECIOS DIRECTOS
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .plan-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .plan-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-3px);
+    }
+
+    .plan-card--featured {
+      background-color: var(--surface-3);
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plan-tag-right {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .plan-tag-right--muted {
+      color: var(--text-muted);
+    }
+
+    .plan-header h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .plan-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text-white);
+    }
+
+    .plan-card--featured .plan-price {
+      color: var(--accent);
+    }
+
+    .plan-period {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .plan-note {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .plan-note--accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .plan-perks {
+      background-color: var(--bg-deep);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-perks--transparent {
+      background-color: rgba(14, 14, 14, 0.45);
+    }
+
+    .plan-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      color: var(--text-light);
+    }
+
+    .plan-perks svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       EL MÉTODO PROJECT (Disciplinas con foto)
+       ========================================================================== */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .disciplines-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .discipline-card {
+      position: relative;
+      min-height: 280px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .discipline-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .discipline-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .discipline-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 24px 20px 20px;
+      background: linear-gradient(180deg, rgba(19, 19, 19, 0) 0%, rgba(19, 19, 19, 0.85) 38%, rgba(14, 14, 14, 0.96) 100%);
+    }
+
+    .discipline-kicker {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .discipline-overlay h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .discipline-overlay p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CREDO / SOCIAL PROOF
+       ========================================================================== */
+    .creed-box {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      gap: 6px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .creed-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--text-white);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .creed-sub {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* ==========================================================================
+       SECCIÓN 2: UBICACIÓN Y MAPA
+       ========================================================================== */
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .location-layout {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .address-plate {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .address-plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cp-tag {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-left: 3px solid var(--accent);
+      padding-left: 8px;
+    }
+
+    .address-plate h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .address-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .address-access {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Mapa Táctico / Radar */
+    .radar-card {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .radar-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.58;
+      filter: contrast(1.1) saturate(0.85);
+    }
+
+    .radar-overlay {
+      position: relative;
+      z-index: 2;
+      min-height: 290px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(14, 14, 14, 0.5) 0%, rgba(14, 14, 14, 0.3) 50%, rgba(14, 14, 14, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .radar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(14, 14, 14, 0.9);
+      color: var(--text-white);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .radar-pin-wrap {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 18px 0;
+    }
+
+    .radar-pin {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 8px rgba(253, 228, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .radar-pin-label {
+      background-color: rgba(14, 14, 14, 0.94);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .radar-pin-label strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .radar-pin-label span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .radar-bottom {
+      background-color: rgba(14, 14, 14, 0.92);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .radar-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .landmark-card {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .landmark-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .landmark-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Horarios y Facilidades */
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hours-row {
+      background-color: var(--surface-3);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hours-row--closed {
+      background-color: var(--surface-1);
+    }
+
+    .hours-day {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+
+    .hours-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hours-time-wrap {
+      text-align: right;
+    }
+
+    .hours-time {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .hours-tag {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .hours-tag--muted {
+      color: var(--text-muted);
+    }
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .facility-tile {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .facility-tile h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .facility-tile p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .tour-strip {
+      background-color: var(--surface-1);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .tour-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tour-kicker {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tour-strip h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-light);
+      margin: 4px 0;
+    }
+
+    .tour-strip p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECCIÓN 3: CONTACTO E INSCRIPCIÓN
+       ========================================================================== */
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-hint {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .plan-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .plan-selector-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .plan-option {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-2);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .plan-option:hover {
+      border-color: var(--accent-border);
+    }
+
+    .plan-option.is-selected {
+      background-color: var(--surface-3);
+      border: 2px solid var(--accent);
+    }
+
+    .plan-option-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-option h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .plan-option p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .plan-option-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .plan-option-price strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text-white);
+    }
+
+    .plan-option.is-selected .plan-option-price strong {
+      color: var(--accent);
+    }
+
+    .plan-option-price span {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .plan-selected-status {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .plan-option.is-selected .plan-selected-status {
+      display: inline-flex;
+    }
+
+    /* Atmosphere strip */
+    .atmosphere-strip {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .atmosphere-strip img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .atmosphere-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 18px 20px;
+      background: linear-gradient(90deg, rgba(14, 14, 14, 0.92) 0%, rgba(14, 14, 14, 0.65) 100%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .atmosphere-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .atmosphere-overlay h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .atmosphere-overlay p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Formulario de contacto (Formspree + WhatsApp) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+    }
+
+    .form-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .required-mark {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--surface-1);
+      color: var(--text-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 16px; /* Mínimo 16px obligatorio */
+      transition: border-color 0.15s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(205, 199, 170, 0.55);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .objective-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      background-color: var(--surface-1);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .objective-btn:hover {
+      border-color: var(--accent-border);
+    }
+
+    .objective-btn.is-selected {
+      background-color: var(--surface-3);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .objective-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
+    }
+
+    /* Canales directos & Garantía */
+    .channels-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channel-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .channel-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .channel-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .channel-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .guarantee-box {
+      background-color: var(--surface-3);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .guarantee-box h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .guarantee-box p {
+      font-size: 16px;
+      color: var(--text-light);
+    }
+
+    /* FAQ Acordeón */
+    .faq-section {
+      margin-top: 32px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-white);
+      text-transform: uppercase;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q-left svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px 52px;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 18px;
+      text-align: center;
+    }
+
+    .footer-kicker {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-white);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .footer-copy {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER SUPERIOR
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Project Gym Mazatlán Inicio">
+        <img src="img/logo-project.png" alt="Emblema Project Gym" class="brand-logo" width="44" height="44">
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">PROJECT GYM</span>
+            <span class="brand-mzt">MZT</span>
+          </div>
+          <div class="brand-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Abierto hoy: 6:00 AM - 10:00 PM</span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link is-active" data-section="inicio">Inicio</a>
+        <a href="#ubicacion" class="nav-link" data-section="ubicacion">Ubicación</a>
+        <a href="#contacto" class="nav-link" data-section="contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         PÁGINA 1: INICIO Y PLANES
+         ==================================================================== -->
+    <div id="inicio" class="page-view is-active">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-meta">
+          <span class="badge badge--accent">TODO EN UNO : SIN COSTOS EXTRA</span>
+          <span class="hero-location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fde400" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            HACIENDA DEL SEMINARIO, MAZATLÁN
+          </span>
+        </div>
+
+        <h1>FUERZA REAL.<br>BOX + FUNCIONAL<br>EN UN SOLO LUGAR.</h1>
+        <p class="hero-desc">
+          Ponte a prueba: diseñado para estudiantes y atletas que buscan salud, potencia, acondicionamiento extremo y disciplina de boxeo genuino y de pesas.
+        </p>
+
+        <div class="hours-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fde400" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>L-V 6AM-10PM • SÁB 7AM-2PM</span>
+        </div>
+
+        <div class="quick-actions">
+          <a href="#planes" class="btn btn-primary">VER PLANES</a>
+          <a href="#contacto" class="btn btn-outline" onclick="seleccionarPlan('Solo pedir informes (Gratis)')">CLASE PRUEBA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué incluye tu mensualidad -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2>TODO INCLUIDO EN TU ACCESO</h2>
+          </div>
+        </div>
+        <p class="section-lead">Sin membresías confusas ni cargos ocultos. Un solo pase abre todas las zonas:</p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12"/></svg>
+            </div>
+            <h3>PESAS &amp; MÁQUINAS</h3>
+            <p>Barras olímpicas, mancuernas de alto gramaje y rack de potencia.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h3>RING &amp; BOXEO</h3>
+            <p>Costales profesionales, peras, manopleo, técnica real y ring profesional.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3>MÁQUINAS</h3>
+            <p>Para todo tipo de músculo y en perfectas condiciones.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>COACHES DE PISO</h3>
+            <p>Asesoría constante en técnica de golpeo y postura de carga.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planes y Precios Directos -->
+    <section id="planes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2>PLANES &amp; PRECIOS DIRECTOS</h2>
+          </div>
+        </div>
+        <p class="section-lead">Elige tu modalidad sin plazos forzosos. Transparencia total.</p>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Nuevos Ingresos -->
+          <article class="plan-card plan-card--featured">
+            <div>
+              <div class="plan-top">
+                <span class="badge badge--accent">★ MEJOR PROMO DE ENTRADA</span>
+                <span class="plan-tag-right">60 DÍAS COMPLETOS</span>
+              </div>
+              <div class="plan-header" style="margin-top: 14px;">
+                <h3>NUEVOS INGRESOS</h3>
+                <p class="plan-subtitle">2 meses de acceso total</p>
+                <div class="plan-price-row">
+                  <span class="plan-price">$750</span>
+                  <span class="plan-period">MXN</span>
+                </div>
+                <p class="plan-note">Pagas solo $375/mes</p>
+              </div>
+            </div>
+
+            <ul class="plan-perks">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>60 días sin interrupciones a Box + Funcional</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Acceso a todas las clases y sparring guiado</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Evaluación inicial de fuerza y técnica de guardia</span>
+              </li>
+            </ul>
+
+            <a href="#contacto" class="btn btn-primary btn-block" onclick="seleccionarPlan('Promo Nuevos Ingresos ($750 / 2 meses)')">
+              ELEGIR ESTA PROMO
+            </a>
+          </article>
+
+          <!-- Tier 2: Plan Estudiante -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <span class="badge badge--dark">TARIFA UNIVERSITARIA &amp; PREPA</span>
+                <span class="plan-tag-right plan-tag-right--muted">CREDENCIAL VIGENTE</span>
+              </div>
+              <div class="plan-header" style="margin-top: 14px;">
+                <h3>PLAN ESTUDIANTE</h3>
+                <p class="plan-subtitle">Fuerza y disciplina sin romper el bolsillo</p>
+                <div class="plan-price-row">
+                  <span class="plan-price">$350</span>
+                  <span class="plan-period">/ MES</span>
+                </div>
+                <p class="plan-note plan-note--accent">Ahorras más del 25%</p>
+              </div>
+            </div>
+
+            <ul class="plan-perks plan-perks--transparent">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Válido mostrando credencial escolar activa</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Horarios libres en turno matutino o vespertino</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Sin cobro por inscripción ni cuota de mantenimiento</span>
+              </li>
+            </ul>
+
+            <a href="#contacto" class="btn btn-secondary btn-block" onclick="seleccionarPlan('Plan Estudiante ($350 / mes)')">
+              ACTIVAR TARIFA ESTUDIANTE →
+            </a>
+          </article>
+
+          <!-- Tier 3: Socios Existentes -->
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <span class="badge badge--muted">MENSUALIDAD REGULAR</span>
+                <span class="plan-tag-right plan-tag-right--muted">RENOVACIÓN</span>
+              </div>
+              <div class="plan-header" style="margin-top: 14px;">
+                <h3>SOCIOS EXISTENTES</h3>
+                <p class="plan-subtitle">Lealtad comprobada, ritmo ininterrumpido</p>
+                <div class="plan-price-row">
+                  <span class="plan-price">$490</span>
+                  <span class="plan-period">/ MES</span>
+                </div>
+                <p class="plan-note">Acceso ilimitado total</p>
+              </div>
+            </div>
+
+            <p style="font-size: 16px; color: var(--text-muted); background: rgba(14,14,14,0.45); padding: 14px 16px; border-radius: var(--radius-md);">
+              Tu membresía continua te garantiza acceso a todas las sesiones grupales de box, estaciones de fuerza y seguimiento con el head coach.
+            </p>
+
+            <a href="#contacto" class="btn btn-secondary btn-block" onclick="seleccionarPlan('Socio Existente / Regular ($490 / mes)')">
+              RENOVAR MI MES →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- El Método Project -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2>EL MÉTODO PROJECT</h2>
+          </div>
+        </div>
+
+        <div class="disciplines-grid" style="margin-top: 20px;">
+          <article class="discipline-card">
+            <img src="img/boxeo-costal.jpg" alt="Boxeador entrenando golpeo en costal en Project Gym">
+            <div class="discipline-overlay">
+              <div class="discipline-kicker">DISCIPLINA DE COMBATE</div>
+              <h3>BOXEO REAL • DE BASE A SPARRING</h3>
+              <p>Aprende técnica limpia de pies, guardia y pegada sin importar si nunca te has puesto un guante.</p>
+            </div>
+          </article>
+
+          <article class="discipline-card">
+            <img src="img/funcional-fuerza.jpg" alt="Entrenamiento funcional y levantamiento de barras">
+            <div class="discipline-overlay">
+              <div class="discipline-kicker">ACONDICIONAMIENTO EXTREMO</div>
+              <h3>CIRCUITOS FUNCIONALES &amp; FUERZA</h3>
+              <p>Potencia anaeróbica, resistencia cardiovascular y quema calórica sostenida para salir más fuerte cada día.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="creed-box">
+          <div class="stars-row" aria-label="5 estrellas">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="creed-quote">"NO IMPORTA EL NIVEL, SOLO LAS GANAS DE SUDAR"</p>
+          <p class="creed-sub">Comunidad activa en Hacienda del Seminario. Únete al equipo hoy mismo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ====================================================================
+         PÁGINA 2: UBICACIÓN Y MAPA
+         ==================================================================== -->
+    <section id="ubicacion" class="section section--surface page-view">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2>UBICACIÓN &amp; CÓMO LLEGAR</h2>
+          </div>
+          <span class="badge badge--dark">SEDE OFICIAL MAZATLÁN</span>
+        </div>
+        <p class="section-lead">Tu gimnasio funcional y de box en Hacienda del Seminario.</p>
+
+        <div class="location-layout">
+          <!-- Columna izquierda: Dirección y Horarios -->
+          <div>
+            <div class="address-plate">
+              <div class="address-plate-top">
+                <span class="badge badge--accent">BASE CENTRAL</span>
+                <span class="cp-tag">C.P. 82124</span>
+              </div>
+              <h3>PLAZA MAZABASTOS</h3>
+              <p class="address-text">
+                Oscar Pérez Escoboza y Cristóbal Colón, Real del Valle (Plaza Mazabastos), Mazatlán, Sinaloa.
+              </p>
+              <div class="address-access">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde400" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+                <span>ACCESO DIRECTO PLANTA BAJA</span>
+              </div>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Plaza+Mazabastos+Oscar+Perez+Escoboza+Mazatlan+Sinaloa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-block"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                ABRIR EN GOOGLE MAPS
+              </a>
+            </div>
+
+            <!-- Horarios de entrenamiento -->
+            <div style="margin-top: 22px;">
+              <div class="section-head" style="margin-bottom: 6px;">
+                <h3 style="font-size: 1.4rem; color: var(--text-white);">HORARIOS DE ENTRENAMIENTO</h3>
+              </div>
+              <div class="hours-list">
+                <div class="hours-row">
+                  <div>
+                    <div class="hours-day">LUNES A VIERNES</div>
+                    <div class="hours-sub">Boxeo &amp; Fitness Funcional</div>
+                  </div>
+                  <div class="hours-time-wrap">
+                    <div class="hours-time">06:00 AM - 10:00 PM</div>
+                    <div class="hours-tag">CORRIDO</div>
+                  </div>
+                </div>
+
+                <div class="hours-row">
+                  <div>
+                    <div class="hours-day">SÁBADOS</div>
+                    <div class="hours-sub">Sesiones de Sparring &amp; WOD</div>
+                  </div>
+                  <div class="hours-time-wrap">
+                    <div class="hours-time">07:00 AM - 02:00 PM</div>
+                    <div class="hours-tag hours-tag--muted">MATUTINO</div>
+                  </div>
+                </div>
+
+                <div class="hours-row hours-row--closed">
+                  <div>
+                    <div class="hours-day" style="color: var(--text-muted);">DOMINGOS</div>
+                    <div class="hours-sub">Recuperación muscular</div>
+                  </div>
+                  <div class="hours-time-wrap">
+                    <div class="hours-time" style="color: var(--text-muted); font-size: 1.05rem;">CERRADO</div>
+                    <div class="hours-tag hours-tag--muted">LIMPIEZA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Radar, Referencia y Facilidades -->
+          <div>
+            <div class="step-header" style="margin-bottom: 10px;">
+              <span class="step-title">RADAR &amp; REFERENCIAS</span>
+              <span class="badge badge--muted">ZONA NORTE</span>
+            </div>
+
+            <div class="radar-card">
+              <img src="img/mapa-mazatlan.png" alt="Mapa de ubicación de Project Gym en Real del Valle, Mazatlán">
+              <div class="radar-overlay">
+                <div class="radar-top">
+                  <span class="hud-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fde400" stroke-width="2.4" aria-hidden="true">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                    </svg>
+                    AV. PÉREZ ESCOBOZA
+                  </span>
+                  <span class="hud-chip">MAZATLÁN, SIN.</span>
+                </div>
+
+                <div class="radar-pin-wrap">
+                  <div class="radar-pin" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <div class="radar-pin-label">
+                    <strong>PROJECT GYM</strong>
+                    <span>PLAZA MAZABASTOS</span>
+                  </div>
+                </div>
+
+                <div class="radar-bottom">
+                  <div class="radar-bottom-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fde400" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    <span>Fácil incorporación desde Real del Valle</span>
+                  </div>
+                  <span class="badge badge--dark" style="padding: 3px 8px;">KM 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="landmark-card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div>
+                <h3>FRENTE A LA GLORIETA DE LOS CÁNTAROS</h3>
+                <p>Justo al cruce vehicular con Cristóbal Colón, a 3 minutos del circuito Real del Valle y colegios.</p>
+              </div>
+            </div>
+
+            <!-- Facilidades del Box -->
+            <div style="margin-top: 22px;">
+              <div class="step-header">
+                <span class="step-title">FACILIDADES DEL BOX</span>
+                <span class="step-hint" style="color: var(--text-muted);">TODO INCLUIDO</span>
+              </div>
+              <div class="facilities-grid">
+                <div class="facility-tile">
+                  <h3>ESTACIONAMIENTO GRATIS</h3>
+                  <p>Cajones amplios e iluminados dentro del complejo Mazabastos.</p>
+                </div>
+                <div class="facility-tile">
+                  <h3>FÁCIL ACCESO VIAL</h3>
+                  <p>Entrada fluida por Av. Óscar Pérez Escoboza sin atascos.</p>
+                </div>
+                <div class="facility-tile">
+                  <h3>ÁREA CLIMATIZADA</h3>
+                  <p>Flujo de aire de alto poder y enfriamiento para clima costero.</p>
+                </div>
+                <div class="facility-tile">
+                  <h3>HIDRATACIÓN FRÍA</h3>
+                  <p>Estación de filtrado libre para botellas deportivas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callout Primera Vez -->
+        <div class="tour-strip">
+          <div>
+            <div class="tour-kicker">¿ES TU PRIMERA VEZ EN PROJECT GYM?</div>
+            <h3>PASA HOY A CONOCER LAS INSTALACIONES</h3>
+            <p>Muestra este pase en recepción para recibir un recorrido guiado por nuestros coaches.</p>
+          </div>
+          <a
+            href="https://wa.me/526693332338?text=Hola%20Project%20Gym%20Mazatl%C3%A1n%2C%20quiero%20pasar%20hoy%20a%20conocer%20las%20instalaciones."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+            style="color: var(--accent); border-color: var(--accent-border);"
+          >
+            AVISAR DE MI LLEGADA POR WHATSAPP
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PÁGINA 3: CONTACTO E INSCRIPCIÓN
+         ==================================================================== -->
+    <section id="contacto" class="section page-view">
+      <div class="container">
+        <div style="margin-bottom: 24px;">
+          <span class="badge badge--dark" style="margin-bottom: 12px;">INSCRIPCIONES ABIERTAS • CUPOS LIMITADOS</span>
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="accent-bar" aria-hidden="true"></span>
+              <h2>INSCRÍBETE HOY / MÁNDANOS UN MENSAJE</h2>
+            </div>
+          </div>
+          <p class="section-lead" style="margin-bottom: 0;">El box ya viene incluido en tu mensualidad. Empieza a entrenar hoy mismo en Mazatlán.</p>
+        </div>
+
+        <!-- Paso 1: Selector interactivo de plan -->
+        <div class="step-header">
+          <span class="step-title">1. SELECCIONA TU PLAN DE INTERÉS</span>
+          <span class="step-hint">TOCA PARA ELEGIR</span>
+        </div>
+
+        <div class="plan-selector-grid" role="radiogroup" aria-label="Plan de interés">
+          <button type="button" class="plan-option is-selected" data-plan="Promo Nuevos Ingresos ($750 / 2 meses)" onclick="seleccionarPlan(this.dataset.plan)">
+            <div class="plan-top">
+              <span class="badge badge--accent">RECOMENDADO / MÁS POPULAR</span>
+            </div>
+            <div class="plan-option-row">
+              <div>
+                <h3>PROMO NUEVOS INGRESOS</h3>
+                <p>Acceso total pesas + área de box + vestidores</p>
+              </div>
+              <div class="plan-option-price">
+                <strong>$750</strong>
+                <span>/ 2 MESES</span>
+              </div>
+            </div>
+            <span class="plan-selected-status">✓ PLAN SELECCIONADO</span>
+          </button>
+
+          <button type="button" class="plan-option" data-plan="Plan Estudiante ($350 / mes)" onclick="seleccionarPlan(this.dataset.plan)">
+            <div class="plan-top">
+              <span class="badge badge--dark">CREDENCIAL VIGENTE</span>
+            </div>
+            <div class="plan-option-row">
+              <div>
+                <h3>PLAN ESTUDIANTE</h3>
+                <p>Tarifa preferencial con acceso irrestricto de horario</p>
+              </div>
+              <div class="plan-option-price">
+                <strong>$350</strong>
+                <span>/ MES</span>
+              </div>
+            </div>
+            <span class="plan-selected-status">✓ PLAN SELECCIONADO</span>
+          </button>
+
+          <button type="button" class="plan-option" data-plan="Socio Existente / Regular ($490 / mes)" onclick="seleccionarPlan(this.dataset.plan)">
+            <div class="plan-option-row">
+              <div>
+                <h3>SOCIO EXISTENTE / REGULAR</h3>
+                <p>Renovación de mensualidad regular sin permanencia</p>
+              </div>
+              <div class="plan-option-price">
+                <strong>$490</strong>
+                <span>/ MES</span>
+              </div>
+            </div>
+            <span class="plan-selected-status">✓ PLAN SELECCIONADO</span>
+          </button>
+
+          <button type="button" class="plan-option" data-plan="Solo pedir informes (Gratis)" onclick="seleccionarPlan(this.dataset.plan)">
+            <div class="plan-option-row">
+              <div>
+                <h3>SOLO PEDIR INFORMES</h3>
+                <p>Ven a entrenar un día y conoce a nuestros coaches de box</p>
+              </div>
+              <div class="plan-option-price">
+                <span class="badge badge--dark" style="font-size: 1rem;">GRATIS</span>
+              </div>
+            </div>
+            <span class="plan-selected-status">✓ PLAN SELECCIONADO</span>
+          </button>
+        </div>
+
+        <!-- Franja visual de atmósfera -->
+        <div class="atmosphere-strip">
+          <img src="img/boxeo-ring.jpg" alt="Sesión de boxeo en ring dentro de Project Gym">
+          <div class="atmosphere-overlay">
+            <div class="atmosphere-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <h3>BOXEO REAL SIN COSTO EXTRA</h3>
+              <p>Guantes, costales y técnica desde el día 1</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2 y 3: Formulario + Canales Directos -->
+        <div class="contact-grid">
+          <div class="form-card">
+            <div class="step-header">
+              <span class="step-title">2. TUS DATOS DE CONTACTO</span>
+              <span class="step-hint" style="color: var(--text-muted);">REGISTRO INMEDIATO</span>
+            </div>
+
+            <!--
+              GUÍA PARA EL ALUMNO (Formspree y WhatsApp):
+              1. Crea tu formulario gratuito en https://formspree.io y cambia "TU_CODIGO"
+                 en el atributo action="https://formspree.io/f/TU_CODIGO" por tu código real.
+              2. Si cambia el número de WhatsApp del gimnasio, actualízalo abajo en el JavaScript
+                 (variable WHATSAPP_GYM = "526693332338").
+            -->
+            <form id="registroForm" action="https://formspree.io/f/TU_CODIGO" method="POST">
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" id="planInput" name="plan_interes" value="Promo Nuevos Ingresos ($750 / 2 meses)">
+              <input type="hidden" id="objetivoInput" name="objetivo" value="Aprender Boxeo">
+
+              <div class="form-group">
+                <label for="nombreInput" class="form-label">
+                  NOMBRE COMPLETO <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nombreInput"
+                  name="nombre"
+                  class="form-control"
+                  placeholder="Ej. Carlos Alatorre"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="telefonoInput" class="form-label">
+                  TELÉFONO / WHATSAPP <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="telefonoInput"
+                  name="telefono"
+                  class="form-control"
+                  placeholder="669 000 0000"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">
+                  ¿CUÁL ES TU OBJETIVO PRIMORDIAL? <span class="required-mark">*</span>
+                </span>
+                <div class="objectives-grid" role="radiogroup" aria-label="Objetivo primordial">
+                  <button type="button" class="objective-btn" data-obj="Salud & Cardio" onclick="seleccionarObjetivo(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span>Salud &amp; Cardio</span>
+                  </button>
+                  <button type="button" class="objective-btn is-selected" data-obj="Aprender Boxeo" onclick="seleccionarObjetivo(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Aprender Boxeo</span>
+                  </button>
+                  <button type="button" class="objective-btn" data-obj="Fuerza & Musculación" onclick="seleccionarObjetivo(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12"/></svg>
+                    <span>Fuerza &amp; Musculación</span>
+                  </button>
+                  <button type="button" class="objective-btn" data-obj="Bajar de Peso" onclick="seleccionarObjetivo(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                    <span>Bajar de Peso</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensajeInput" class="form-label">MENSAJE O DUDA ADICIONAL</label>
+                <textarea
+                  id="mensajeInput"
+                  name="mensaje"
+                  class="form-control"
+                  placeholder="¿A qué hora te gustaría iniciar o tienes alguna lesión previa?"
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary btn-block" onclick="enviarPorWhatsApp()">
+                  ENVIAR MENSAJE POR WHATSAPP
+                </button>
+                <button type="submit" class="btn btn-outline btn-block">
+                  ENVIAR FORMULARIO DE INSCRIPCIÓN
+                </button>
+              </div>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Paso 3: Canales directos -->
+          <div>
+            <div class="step-header">
+              <span class="step-title">3. CANALES DIRECTOS DE ATENCIÓN</span>
+            </div>
+
+            <div class="channels-stack">
+              <a
+                href="https://wa.me/526693332338?text=Hola%20Project%20Gym%20Mazatl%C3%A1n%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20planes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-card"
+              >
+                <div class="channel-left">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </div>
+                  <div>
+                    <h3>CHATEAR POR WHATSAPP DIRECTO AL GYM</h3>
+                    <p>Atención rápida por el staff de recepción</p>
+                  </div>
+                </div>
+                <span style="color: var(--accent); font-weight: 800;">→</span>
+              </a>
+
+              <a href="tel:+526693332338" class="channel-card">
+                <div class="channel-left">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div>
+                    <h3>TELÉFONO DE ATENCIÓN AL CLIENTE</h3>
+                    <p>Llámanos al (669) 333 2338 • 6:00 AM - 10:00 PM</p>
+                  </div>
+                </div>
+                <span style="color: var(--accent); font-weight: 800;">→</span>
+              </a>
+
+              <div class="guarantee-box">
+                <div class="atmosphere-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <h3>GARANTÍA SIN PLAZOS FORZOSOS</h3>
+                  <p>Entrena bajo tus propios términos. Sin contratos fraudulentos ni penalizaciones. Ven a conocer las instalaciones equipadas en Plaza Mazabastos, Mazatlán.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 4: Preguntas Frecuentes -->
+        <div class="faq-section">
+          <div class="step-header">
+            <span class="step-title">4. PREGUNTAS FRECUENTES</span>
+            <span class="step-hint" style="color: var(--text-muted);">RESOLUCIÓN RÁPIDA</span>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span class="faq-q-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  ¿OCUPO GUANTES PROPIOS PARA EL BOX?
+                </span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                No es obligatorio para empezar. Contamos con costales, peras y equipo de apoyo en el gimnasio para que entrenes desde el día 1. Por higiene personal, te recomendamos traer tus propias vendas.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="faq-q-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  ¿LOS $350 DE ESTUDIANTE APLICAN EN CUALQUIER HORARIO?
+                </span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                Sí. Tienes horarios libres en turno matutino o vespertino (lunes a viernes de 6:00 AM a 10:00 PM y sábados de 7:00 AM a 2:00 PM), únicamente presentando tu credencial escolar vigente en recepción.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="faq-q-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  ¿TENGO QUE SABER BOXEAR ANTES DE EMPEZAR?
+                </span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                Para nada. Nuestros coaches te enseñan desde cero: postura, desplazamiento de pies, guardia y técnica de golpeo progresiva según tu nivel.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-kicker">DISCIPLINA SOBRE MOTIVACIÓN</div>
+    <div class="footer-title">PROJECT GYM MAZATLÁN</div>
+    <p class="footer-copy">El cuadrilátero y las barras te esperan. Nos vemos en el entrenamiento.</p>
+  </footer>
+
+  <!-- ======================================================================
+       BARRA DE NAVEGACIÓN INFERIOR (MÓVIL)
+       ====================================================================== -->
+  <nav class="mobile-nav" aria-label="Navegación rápida móvil">
+    <a href="#inicio" class="nav-link is-active" data-section="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>INICIO</span>
+    </a>
+    <a href="#ubicacion" class="nav-link" data-section="ubicacion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>UBICACIÓN</span>
+    </a>
+    <a href="#contacto" class="nav-link" data-section="contacto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>CONTACTO</span>
+    </a>
+  </nav>
+
+  <script>
+    // Número de WhatsApp oficial del gimnasio (código de país 52 + 10 dígitos)
+    const WHATSAPP_GYM = "526693332338";
+
+    function seleccionarPlan(nombrePlan) {
+      document.getElementById("planInput").value = nombrePlan;
+      document.querySelectorAll(".plan-option").forEach((btn) => {
+        btn.classList.toggle("is-selected", btn.dataset.plan === nombrePlan);
+      });
+    }
+
+    function seleccionarObjetivo(btnEl) {
+      document.getElementById("objetivoInput").value = btnEl.dataset.obj;
+      document.querySelectorAll(".objective-btn").forEach((btn) => {
+        btn.classList.remove("is-selected");
+      });
+      btnEl.classList.add("is-selected");
+    }
+
+    function enviarPorWhatsApp() {
+      const form = document.getElementById("registroForm");
+      if (!form.reportValidity()) {
+        return;
+      }
+      const plan = document.getElementById("planInput").value;
+      const nombre = document.getElementById("nombreInput").value.trim();
+      const telefono = document.getElementById("telefonoInput").value.trim();
+      const objetivo = document.getElementById("objetivoInput").value;
+      const mensaje = document.getElementById("mensajeInput").value.trim();
+
+      let texto = `Hola Project Gym Mazatlán, quiero inscribirme:\n`;
+      texto += `• Plan: ${plan}\n`;
+      texto += `• Nombre: ${nombre}\n`;
+      texto += `• Teléfono: ${telefono}\n`;
+      texto += `• Objetivo: ${objetivo}`;
+      if (mensaje) {
+        texto += `\n• Mensaje: ${mensaje}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_GYM}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+
+      const feedback = document.getElementById("formFeedback");
+      feedback.textContent = "Abriendo WhatsApp con tus datos listos para enviar.";
+      feedback.classList.add("is-visible");
+    }
+
+    // Navegación de 3 páginas independientes (#inicio, #ubicacion, #contacto) en una sola URL
+    const PAGINAS_VALIDAS = ["inicio", "ubicacion", "contacto"];
+    const navLinks = document.querySelectorAll(".nav-link");
+    const pageViews = document.querySelectorAll(".page-view");
+
+    function mostrarPagina(rawHash, scrollTargetId = null) {
+      const id = PAGINAS_VALIDAS.includes(rawHash) ? rawHash : "inicio";
+
+      pageViews.forEach((view) => {
+        view.classList.toggle("is-active", view.id === id);
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.section === id);
+      });
+
+      if (scrollTargetId) {
+        const target = document.getElementById(scrollTargetId);
+        if (target) {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "smooth" });
+          });
+          return;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function manejarHashActual() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "planes") {
+        mostrarPagina("inicio", "planes");
+      } else {
+        mostrarPagina(hash);
+      }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        const target = href.slice(1);
+        if (target === "planes") {
+          e.preventDefault();
+          if (window.location.hash !== "#planes") {
+            history.pushState(null, "", "#planes");
+          }
+          mostrarPagina("inicio", "planes");
+        } else if (PAGINAS_VALIDAS.includes(target)) {
+          e.preventDefault();
+          if (window.location.hash !== `#${target}`) {
+            history.pushState(null, "", `#${target}`);
+          }
+          mostrarPagina(target);
+        }
+      });
+    });
+
+    window.addEventListener("hashchange", manejarHashActual);
+    window.addEventListener("popstate", manejarHashActual);
+    manejarHashActual();
+  </script>
+</body>
+</html>
